@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Nitrogen Cycle — GCSE Chemistry Revision</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1a2e;
+  --paper: #f8f5ef;
+  --cream: #f0ece3;
+  --rule: #d4cfc5;
+  --green: #2d7a4f;
+  --green-light: #e8f5ee;
+  --green-mid: #b8dfc8;
+  --amber: #c47c1a;
+  --amber-light: #fdf3e3;
+  --blue: #1e5c8a;
+  --blue-light: #e3eff8;
+  --red: #b03a2e;
+  --red-light: #fdecea;
+  --purple: #6b3fa0;
+  --purple-light: #f3edfb;
+  --teal: #1a7a72;
+  --teal-light: #e3f5f4;
+  --accent: #2d7a4f;
+  --muted: #6b6b6b;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* ====== PAPER TEXTURE ====== */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='4' height='4' fill='%23f8f5ef'/%3E%3Crect x='0' y='0' width='1' height='1' fill='%23e8e4dc' opacity='0.4'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ====== LAYOUT ====== */
+.page-wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ====== HEADER ====== */
+.masthead {
+  border-bottom: 3px double var(--rule);
+  padding: 40px 0 24px;
+  margin-bottom: 8px;
+}
+.masthead-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.masthead h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--ink);
+}
+.masthead h1 em {
+  color: var(--green);
+  font-style: italic;
+}
+.masthead-sub {
+  margin-top: 10px;
+  font-size: 1rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+.masthead-sub strong { color: var(--ink); }
+
+/* ====== TOC ====== */
+.toc {
+  background: var(--cream);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--green);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  margin: 24px 0 36px;
+}
+.toc h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--green);
+}
+.toc ol {
+  padding-left: 20px;
+  column-count: 2;
+  column-gap: 24px;
+}
+@media (max-width: 560px) { .toc ol { column-count: 1; } }
+.toc li {
+  margin-bottom: 4px;
+  font-size: 0.9rem;
+}
+.toc a {
+  color: var(--blue);
+  text-decoration: none;
+  font-weight: 600;
+}
+.toc a:hover { text-decoration: underline; }
+
+/* ====== KEY POINTS BOX ====== */
+.keypoints {
+  background: var(--green-light);
+  border: 1px solid var(--green-mid);
+  border-radius: var(--radius);
+  padding: 22px 26px;
+  margin-bottom: 36px;
+}
+.keypoints h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  color: var(--green);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.keypoints ul {
+  padding-left: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.keypoints li {
+  font-size: 0.95rem;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.keypoints li::before {
+  content: '✓';
+  color: var(--green);
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ====== SECTION HEADERS ====== */
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 44px 0 18px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--rule);
+}
+.section-num {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: white;
+  flex-shrink: 0;
+}
+.section-head h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.section-head .tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 99px;
+  font-weight: 500;
+}
+
+/* ====== BODY TEXT ====== */
+p { margin-bottom: 14px; }
+p:last-child { margin-bottom: 0; }
+
+/* ====== CALLOUT BOXES ====== */
+.callout {
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  margin: 20px 0;
+  border-left-width: 4px;
+  border-left-style: solid;
+}
+.callout-title {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.callout p { font-size: 0.92rem; margin-bottom: 8px; }
+.callout p:last-child { margin-bottom: 0; }
+.callout ul { padding-left: 18px; font-size: 0.92rem; }
+.callout li { margin-bottom: 4px; }
+
+.callout.green  { background: var(--green-light);  border-color: var(--green);  }
+.callout.amber  { background: var(--amber-light);  border-color: var(--amber);  }
+.callout.blue   { background: var(--blue-light);   border-color: var(--blue);   }
+.callout.red    { background: var(--red-light);    border-color: var(--red);    }
+.callout.purple { background: var(--purple-light); border-color: var(--purple); }
+.callout.teal   { background: var(--teal-light);   border-color: var(--teal);   }
+
+.callout.green  .callout-title { color: var(--green);  }
+.callout.amber  .callout-title { color: var(--amber);  }
+.callout.blue   .callout-title { color: var(--blue);   }
+.callout.red    .callout-title { color: var(--red);    }
+.callout.purple .callout-title { color: var(--purple); }
+.callout.teal   .callout-title { color: var(--teal);   }
+
+/* ====== EQUATIONS ====== */
+.equation-block {
+  background: var(--ink);
+  color: #e8f5ee;
+  border-radius: var(--radius);
+  padding: 16px 22px;
+  margin: 18px 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.88rem;
+  line-height: 2;
+}
+.equation-block .eq-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.equation-block .eq-num {
+  color: var(--amber);
+  min-width: 22px;
+  font-weight: 700;
+}
+.equation-block .eq-text { color: #a8d5b8; }
+.equation-block .eq-note { color: #7a9a8a; font-size: 0.8rem; margin-left: 6px; }
+.equation-block .arrow { color: var(--green); font-size: 1.1rem; }
+
+/* ====== PROCESS TABLE ====== */
+.process-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 0.9rem;
+}
+.process-table th {
+  background: var(--ink);
+  color: var(--paper);
+  text-align: left;
+  padding: 10px 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.process-table th:first-child { border-radius: 8px 0 0 0; }
+.process-table th:last-child { border-radius: 0 8px 0 0; }
+.process-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+.process-table tr:nth-child(even) td { background: var(--cream); }
+.process-table tr:last-child td:first-child { border-radius: 0 0 0 8px; }
+.process-table tr:last-child td:last-child { border-radius: 0 0 8px 0; }
+.process-table .badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 99px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ====== CYCLE DIAGRAM ====== */
+.diagram-wrap {
+  background: white;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin: 24px 0;
+  text-align: center;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+.diagram-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* ====== FOOD CHAIN ====== */
+.food-chain {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex-wrap: wrap;
+  margin: 16px 0;
+  font-size: 0.92rem;
+}
+.fc-node {
+  background: var(--green-light);
+  border: 2px solid var(--green-mid);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-weight: 700;
+  color: var(--green);
+  text-align: center;
+}
+.fc-arrow {
+  font-size: 1.2rem;
+  color: var(--muted);
+  padding: 0 6px;
+}
+
+/* ====== HIGHLIGHT TERMS ====== */
+.term {
+  background: var(--amber-light);
+  border-bottom: 2px solid var(--amber);
+  padding: 0 3px;
+  border-radius: 2px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.chem {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.9em;
+  background: var(--cream);
+  border: 1px solid var(--rule);
+  padding: 0 5px;
+  border-radius: 4px;
+}
+
+/* ====== EXAM TIP ====== */
+.exam-tip {
+  background: linear-gradient(135deg, #fff8e1, #fff3cd);
+  border: 2px solid var(--amber);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin: 20px 0;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.exam-tip-icon { font-size: 1.4rem; flex-shrink: 0; }
+.exam-tip-body { font-size: 0.9rem; }
+.exam-tip-body strong { color: var(--amber); display: block; margin-bottom: 4px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* ====== SUMMARY TABLE ====== */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+.summary-card {
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  border: 1px solid var(--rule);
+}
+.summary-card h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.summary-card ul {
+  font-size: 0.85rem;
+  padding-left: 16px;
+}
+.summary-card li { margin-bottom: 4px; }
+
+/* ====== BACK TO TOP ====== */
+.backtop {
+  display: inline-block;
+  margin-top: 40px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-decoration: none;
+  border: 1px solid var(--rule);
+  border-radius: 99px;
+  padding: 6px 16px;
+  transition: color 0.2s, border-color 0.2s;
+}
+.backtop:hover { color: var(--green); border-color: var(--green); }
+
+/* ====== PRINT ====== */
+@media print {
+  body { background: white; font-size: 13px; }
+  .toc, .exam-tip { break-inside: avoid; }
+  .diagram-wrap { break-inside: avoid; }
+}
+
+/* ====== FOOTER ====== */
+footer {
+  border-top: 3px double var(--rule);
+  margin-top: 60px;
+  padding-top: 20px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.6;
+}
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+<!-- MASTHEAD -->
+<div class="masthead" id="top">
+  <div class="masthead-meta">GCSE / IGCSE Chemistry &nbsp;•&nbsp; Part E &nbsp;•&nbsp; Nitrogen &amp; Fertilisers</div>
+  <h1>The Chemistry of the<br><em>Nitrogen Cycle</em></h1>
+  <div class="masthead-sub">
+    <strong>Exam boards:</strong> AQA · Edexcel · OCR Gateway · OCR 21st Century &nbsp;|&nbsp; <strong>Level:</strong> GCSE/IGCSE (grades 9–1)
+  </div>
+</div>
+
+<!-- TABLE OF CONTENTS -->
+<div class="toc">
+  <h2>📋 Contents</h2>
+  <ol>
+    <li><a href="#why">Why Nitrogen Matters</a></li>
+    <li><a href="#atmosphere">Nitrogen in the Atmosphere</a></li>
+    <li><a href="#fixation">Nitrogen Fixation</a></li>
+    <li><a href="#lightning">Lightning &amp; Nitrogen Oxides</a></li>
+    <li><a href="#industrial">Industrial Fixation</a></li>
+    <li><a href="#decomposers">Decomposers &amp; Soil Bacteria</a></li>
+    <li><a href="#nitrification">Nitrification</a></li>
+    <li><a href="#uptake">Plant Uptake of Nitrates</a></li>
+    <li><a href="#foodchain">Food Chains</a></li>
+    <li><a href="#denitrification">Denitrification</a></li>
+    <li><a href="#diagram">Full Cycle Diagram</a></li>
+    <li><a href="#summary">Summary Table</a></li>
+  </ol>
+</div>
+
+<!-- KEY POINTS -->
+<div class="keypoints">
+  <h2>⭐ Key Points at a Glance</h2>
+  <ul>
+    <li>Nitrogen is essential for making <strong>amino acids, proteins and DNA</strong> in all living things.</li>
+    <li>Although ~78% of air is N₂, most organisms <strong>cannot use it directly</strong> — it must first be converted into usable compounds.</li>
+    <li>The nitrogen cycle describes the continuous movement of nitrogen between the atmosphere, soil and living organisms.</li>
+    <li>Key players include: nitrogen-fixing bacteria, nitrifying bacteria, denitrifying bacteria, decomposers, lightning and industry.</li>
+    <li>Denitrification returns N₂ to the atmosphere, completing the cycle.</li>
+  </ul>
+</div>
+
+<!-- SECTION 1 -->
+<div class="section-head" id="why">
+  <div class="section-num" style="background:var(--green)">1</div>
+  <h2>Why Nitrogen Matters</h2>
+  <span class="tag" style="background:var(--green-light);color:var(--green)">Foundation</span>
+</div>
+
+<p>Nitrogen is one of the most important elements for life. Every living organism requires nitrogen to synthesise <span class="term">amino acids</span>, the building blocks of <span class="term">proteins</span>. Proteins serve an enormous variety of functions: they form muscle tissue in animals, act as enzymes that control chemical reactions, and are components of DNA — the genetic material found in every cell.</p>
+
+<p>Without a reliable supply of nitrogen compounds, plants cannot grow and animals cannot build or repair body tissues. This is why nitrogen is such a critical element in both natural ecosystems and modern agriculture.</p>
+
+<div class="callout green">
+  <div class="callout-title">🌿 Nitrogen in biology</div>
+  <ul>
+    <li><strong>Amino acids</strong> — contain nitrogen; the monomers that make up proteins.</li>
+    <li><strong>Proteins</strong> — structural (e.g. muscle, skin) and functional (e.g. enzymes, hormones).</li>
+    <li><strong>DNA &amp; RNA</strong> — the nitrogenous bases in nucleic acids contain nitrogen.</li>
+    <li><strong>Chlorophyll</strong> — the green pigment in plants used for photosynthesis also contains nitrogen.</li>
+  </ul>
+</div>
+
+<!-- SECTION 2 -->
+<div class="section-head" id="atmosphere">
+  <div class="section-num" style="background:var(--blue)">2</div>
+  <h2>Nitrogen in the Atmosphere</h2>
+  <span class="tag" style="background:var(--blue-light);color:var(--blue)">Foundation</span>
+</div>
+
+<p>The Earth's atmosphere contains approximately <strong>78% nitrogen gas</strong> (N₂). Despite this enormous abundance, nitrogen in this elemental form is <span class="term">chemically very unreactive</span> under normal conditions. The two nitrogen atoms in each N₂ molecule are held together by an extremely strong triple covalent bond, making the molecule very stable and difficult to break apart.</p>
+
+<p>As a result, no animals and only a small number of specialised organisms can make direct use of atmospheric N₂. Most plants, and all animals, require nitrogen to be delivered to them in a chemically combined form — for instance as <span class="chem">NO₃⁻</span> (nitrate ions) dissolved in soil water.</p>
+
+<div class="callout amber">
+  <div class="callout-title">⚠️ The key problem</div>
+  <p>The triple bond in N₂ requires enormous energy to break. This is why converting atmospheric nitrogen into useful compounds — a process called <strong>nitrogen fixation</strong> — is so important, whether it happens naturally or in industry.</p>
+</div>
+
+<!-- SECTION 3 -->
+<div class="section-head" id="fixation">
+  <div class="section-num" style="background:var(--green)">3</div>
+  <h2>Nitrogen Fixation by Bacteria</h2>
+  <span class="tag" style="background:var(--green-light);color:var(--green)">Core</span>
+</div>
+
+<p><span class="term">Nitrogen fixation</span> is the process by which N₂ gas from the atmosphere is converted into nitrogen compounds that can be used by plants and other organisms. There are two biological routes by which this can happen:</p>
+
+<div class="callout green">
+  <div class="callout-title">🌱 Route 1 — Root nodule bacteria (mutualistic)</div>
+  <p><span class="term">Leguminous plants</span> — including peas, beans, lentils and clover — have small swellings on their roots called <strong>nodules</strong>. Inside these nodules live nitrogen-fixing bacteria. These bacteria contain special enzymes that can break the strong N≡N triple bond and convert the nitrogen gas into ammonia, and then into nitrate ions, which the plant can absorb and use to build proteins.</p>
+  <p>This is an example of <strong>mutualism</strong>: the plant provides the bacteria with sugars (carbohydrates) and shelter, while the bacteria supply the plant with fixed nitrogen compounds. Both organisms benefit.</p>
+</div>
+
+<div class="callout teal">
+  <div class="callout-title">🦠 Route 2 — Free-living soil bacteria</div>
+  <p>Some nitrogen-fixing bacteria live freely in the soil, not associated with any plant. They also convert atmospheric N₂ into ammonia. When these bacteria die and decompose, the fixed nitrogen compounds in their biomass are released into the soil.</p>
+</div>
+
+<div class="equation-block">
+  <div style="color:#7a9a8a;font-size:0.8rem;margin-bottom:6px;">// Summary of biological nitrogen fixation</div>
+  <div class="eq-row">
+    <span class="eq-num">→</span>
+    <span class="eq-text">N₂ (air)</span>
+    <span class="arrow">⟶</span>
+    <span class="eq-text">NH₃ (ammonia)</span>
+    <span class="arrow">⟶</span>
+    <span class="eq-text">NO₃⁻ (nitrates)</span>
+    <span class="eq-note">via nitrogen-fixing bacteria</span>
+  </div>
+</div>
+
+<div class="exam-tip">
+  <div class="exam-tip-icon">📝</div>
+  <div class="exam-tip-body">
+    <strong>Exam Tip</strong>
+    Questions often ask you to name examples of leguminous plants. Remember: <strong>peas, beans, lentils and clover</strong>. You may also be asked what structure contains the bacteria — the answer is <strong>root nodules</strong>.
+  </div>
+</div>
+
+<p>Most plants (non-legumes) do not have this ability and must rely on nitrates already present in the soil. However, scientists are researching whether the nitrogen-fixing gene could be introduced into other crop species through <span class="term">genetic engineering</span> — this could reduce the need for artificial fertilisers in the future.</p>
+
+<!-- SECTION 4 -->
+<div class="section-head" id="lightning">
+  <div class="section-num" style="background:var(--amber)">4</div>
+  <h2>Lightning &amp; the Formation of Nitrogen Oxides</h2>
+  <span class="tag" style="background:var(--amber-light);color:var(--amber)">Higher</span>
+</div>
+
+<p>Lightning provides another natural pathway for nitrogen fixation. The enormous electrical energy released during a lightning strike supplies enough energy to break the N≡N triple bond, allowing nitrogen and oxygen in the atmosphere to react and form <span class="term">nitrogen oxides</span>.</p>
+
+<div class="equation-block">
+  <div style="color:#7a9a8a;font-size:0.8rem;margin-bottom:8px;">// Reactions during a lightning strike:</div>
+  <div class="eq-row">
+    <span class="eq-num">1.</span>
+    <span class="eq-text">N₂(g) + O₂(g)</span>
+    <span class="arrow">⟶</span>
+    <span class="eq-text">2NO(g)</span>
+    <span class="eq-note">nitrogen monoxide formed</span>
+  </div>
+  <div class="eq-row" style="margin-top:6px">
+    <span class="eq-num">2.</span>
+    <span class="eq-text">2NO(g) + O₂(g)</span>
+    <span class="arrow">⟶</span>
+    <span class="eq-text">2NO₂(g)</span>
+    <span class="eq-note">further oxidation</span>
+  </div>
+  <div class="eq-row" style="margin-top:6px">
+    <span class="eq-num">3.</span>
+    <span class="eq-text">NO₂(g) + H₂O</span>
+    <span class="arrow">⟶</span>
+    <span class="eq-text">HNO₃ → NO₃⁻ in soil</span>
+    <span class="eq-note">nitric acid / nitrates in rainwater</span>
+  </div>
+</div>
+
+<p>The nitrates dissolved in rainwater fall to the ground and are absorbed into the soil, where plants can take them up through their roots. This is a slow process compared with bacterial fixation, but it has been occurring naturally for billions of years.</p>
+
+<div class="callout red">
+  <div class="callout-title">🚗 Nitrogen oxides from car engines</div>
+  <p>The same reactions (steps 1 and 2 above) also occur inside <strong>car engines</strong>, where combustion temperatures are very high. The NO₂ produced is an <strong>acidic gas</strong> that contributes to <strong>acid rain</strong> and air pollution. This is one reason modern cars are fitted with catalytic converters, which convert NO back into N₂ and O₂.</p>
+</div>
+
+<!-- SECTION 5 -->
+<div class="section-head" id="industrial">
+  <div class="section-num" style="background:var(--blue)">5</div>
+  <h2>Industrial Nitrogen Fixation &amp; Fertilisers</h2>
+  <span class="tag" style="background:var(--blue-light);color:var(--blue)">Core</span>
+</div>
+
+<p>The natural processes of biological fixation and lightning together do not produce enough fixed nitrogen to support modern agricultural demands. Consequently, nitrogen is also fixed industrially. In the <span class="term">Haber process</span>, hydrogen and nitrogen are reacted at high temperature and pressure over an iron catalyst to produce <span class="term">ammonia (NH₃)</span>:</p>
+
+<div class="equation-block">
+  <div class="eq-row">
+    <span class="eq-num">→</span>
+    <span class="eq-text">N₂(g) + 3H₂(g)</span>
+    <span class="arrow">⇌</span>
+    <span class="eq-text">2NH₃(g)</span>
+    <span class="eq-note">Haber process (reversible reaction)</span>
+  </div>
+</div>
+
+<p>Ammonia can then be converted into <span class="term">nitric acid</span> and subsequently into <span class="term">ammonium nitrate</span> and other nitrogen-rich compounds used as <strong>artificial fertilisers</strong>. These are spread on agricultural land to replace nitrogen removed when crops are harvested.</p>
+
+<div class="callout red">
+  <div class="callout-title">⚠️ Environmental concerns</div>
+  <p>Excess fertiliser applied to fields can be <strong>washed into rivers and lakes</strong> by rainfall — a process called <strong>leaching</strong>. This causes <strong>eutrophication</strong>: the extra nitrates stimulate rapid algal growth, which blocks sunlight and reduces oxygen levels in the water, eventually killing aquatic life.</p>
+</div>
+
+<!-- SECTION 6 -->
+<div class="section-head" id="decomposers">
+  <div class="section-num" style="background:var(--purple)">6</div>
+  <h2>Decomposers &amp; Soil Bacteria</h2>
+  <span class="tag" style="background:var(--purple-light);color:var(--purple)">Core</span>
+</div>
+
+<p>When plants and animals die, the nitrogen contained in their proteins does not disappear — it is recycled back into the soil by <span class="term">decomposers</span>. These include bacteria, fungi and organisms such as worms. Decomposers break down complex proteins into simpler amino acids.</p>
+
+<p>A second group of <span class="term">soil bacteria</span> then carry out <strong>putrefaction</strong>, converting these amino acids (and urea from animal urine and faeces) into <span class="chem">NH₄⁺</span> (ammonium ions) and ammonia. This stage makes nitrogen available for the next step in the cycle.</p>
+
+<div class="callout purple">
+  <div class="callout-title">🍄 Two-step decomposition</div>
+  <ul>
+    <li><strong>Step 1 — Decomposers (bacteria &amp; fungi):</strong> Break down dead organisms and waste into amino acids.</li>
+    <li><strong>Step 2 — Putrefying bacteria:</strong> Convert amino acids and urea into ammonium ions (NH₄⁺) and ammonia (NH₃).</li>
+  </ul>
+  <p style="margin-top:10px">Together these are sometimes called <em>putrefaction</em> or ammonification.</p>
+</div>
+
+<!-- SECTION 7 -->
+<div class="section-head" id="nitrification">
+  <div class="section-num" style="background:var(--teal)">7</div>
+  <h2>Nitrification</h2>
+  <span class="tag" style="background:var(--teal-light);color:var(--teal)">Core</span>
+</div>
+
+<p><span class="term">Nitrifying bacteria</span> in the soil perform the crucial step of converting ammonium ions into <span class="term">nitrate ions</span> (<span class="chem">NO₃⁻</span>). They do this via oxidation, gaining energy from the chemical reaction. The process is called <span class="term">nitrification</span>.</p>
+
+<div class="equation-block">
+  <div class="eq-row">
+    <span class="eq-num">→</span>
+    <span class="eq-text">NH₄⁺ (ammonium)</span>
+    <span class="arrow">⟶</span>
+    <span class="eq-text">NO₂⁻ (nitrite)</span>
+    <span class="arrow">⟶</span>
+    <span class="eq-text">NO₃⁻ (nitrate)</span>
+    <span class="eq-note">via nitrifying bacteria</span>
+  </div>
+</div>
+
+<p>The nitrate ions are soluble in soil water, which means they can be absorbed by plant roots — making nitrification an essential link in the nitrogen cycle.</p>
+
+<div class="exam-tip">
+  <div class="exam-tip-icon">📝</div>
+  <div class="exam-tip-body">
+    <strong>Common confusion</strong>
+    Don't confuse <strong>nitrifying bacteria</strong> (ammonium → nitrate) with <strong>nitrogen-fixing bacteria</strong> (N₂ → ammonia/nitrate). These are different organisms performing different reactions — both names appear in exam questions.
+  </div>
+</div>
+
+<!-- SECTION 8 -->
+<div class="section-head" id="uptake">
+  <div class="section-num" style="background:var(--green)">8</div>
+  <h2>Plant Uptake of Nitrates</h2>
+  <span class="tag" style="background:var(--green-light);color:var(--green)">Foundation</span>
+</div>
+
+<p>Non-legume plants (i.e. most plants) absorb <span class="term">nitrate ions</span> from the surrounding soil moisture through their root hair cells. The nitrate ion provides a soluble, bioavailable source of nitrogen that the plant uses to synthesise its own amino acids and, from those, its own proteins.</p>
+
+<p>This is why nitrate fertilisers are so effective — they deliver nitrogen in exactly the form most plants prefer. Plants suffering from nitrogen deficiency show <strong>yellowing of leaves</strong> (chlorosis) and stunted growth.</p>
+
+<div class="callout green">
+  <div class="callout-title">🌾 What happens inside the plant?</div>
+  <ul>
+    <li>Nitrate ions (<span class="chem">NO₃⁻</span>) are absorbed through root hairs.</li>
+    <li>The nitrogen is used alongside carbon (from photosynthesis) to build amino acids.</li>
+    <li>Amino acids are polymerised to make proteins for growth, enzymes and chlorophyll.</li>
+  </ul>
+</div>
+
+<!-- SECTION 9 -->
+<div class="section-head" id="foodchain">
+  <div class="section-num" style="background:var(--amber)">9</div>
+  <h2>Nitrogen in Food Chains</h2>
+  <span class="tag" style="background:var(--amber-light);color:var(--amber)">Core</span>
+</div>
+
+<p>Once nitrogen compounds are incorporated into plant proteins, they pass along the food chain when animals eat the plants. At each stage of the food chain, proteins are digested into amino acids by enzymes, and each organism then rebuilds these into its own specific proteins.</p>
+
+<div class="food-chain">
+  <div class="fc-node">🌾 Grass<br><small>(makes protein from nitrates)</small></div>
+  <div class="fc-arrow">→</div>
+  <div class="fc-node">🐄 Cow<br><small>(digests plant protein)</small></div>
+  <div class="fc-arrow">→</div>
+  <div class="fc-node">👤 Human<br><small>(digests animal protein)</small></div>
+</div>
+
+<p>Animals cannot store excess protein. Any nitrogen surplus to requirements is broken down and excreted as <strong>urea</strong> (in mammals) or <strong>uric acid</strong> (in birds and reptiles). These nitrogenous waste products re-enter the soil, where decomposers process them back into ammonium, continuing the cycle.</p>
+
+<!-- SECTION 10 -->
+<div class="section-head" id="denitrification">
+  <div class="section-num" style="background:var(--red)">10</div>
+  <h2>Denitrification</h2>
+  <span class="tag" style="background:var(--red-light);color:var(--red)">Core</span>
+</div>
+
+<p><span class="term">Denitrifying bacteria</span> perform the final — and opposite — step to nitrogen fixation. They break down nitrate compounds in the soil and release the nitrogen back into the atmosphere as N₂ gas. This completes the nitrogen cycle.</p>
+
+<div class="equation-block">
+  <div class="eq-row">
+    <span class="eq-num">→</span>
+    <span class="eq-text">NO₃⁻ (nitrates in soil)</span>
+    <span class="arrow">⟶</span>
+    <span class="eq-text">N₂(g)</span>
+    <span class="eq-note">via denitrifying bacteria</span>
+  </div>
+</div>
+
+<p>Denitrifying bacteria thrive in <span class="term">anaerobic conditions</span> — environments with little or no oxygen — such as <strong>waterlogged soils</strong>. They use nitrate ions as a substitute for oxygen in their respiration, reducing the nitrate to nitrogen gas in the process.</p>
+
+<div class="callout red">
+  <div class="callout-title">🌊 Agricultural implication</div>
+  <p>Waterlogged, poorly drained soils are a problem for farmers because denitrifying bacteria thrive there, rapidly converting valuable nitrate fertiliser back into nitrogen gas before plants can use it. Good soil drainage reduces denitrification losses.</p>
+</div>
+
+<div class="exam-tip">
+  <div class="exam-tip-icon">📝</div>
+  <div class="exam-tip-body">
+    <strong>Remember the opposites</strong>
+    <strong>Nitrogen-fixing bacteria:</strong> N₂ → NH₃/NO₃⁻ (atmosphere → soil/plant) &nbsp;|&nbsp;
+    <strong>Denitrifying bacteria:</strong> NO₃⁻ → N₂ (soil → atmosphere). These are exact opposites.
+  </div>
+</div>
+
+<!-- SECTION 11 -->
+<div class="section-head" id="diagram">
+  <div class="section-num" style="background:var(--ink)">11</div>
+  <h2>Full Nitrogen Cycle Diagram</h2>
+</div>
+
+<div class="diagram-wrap">
+  <div class="diagram-title">Fig. 1 — The Nitrogen Cycle</div>
+  <svg viewBox="0 0 700 500" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:680px;height:auto">
+    <defs>
+      <marker id="arr" markerWidth="9" markerHeight="7" refX="9" refY="3.5" orient="auto">
+        <polygon points="0 0, 9 3.5, 0 7" fill="#2d7a4f"/>
+      </marker>
+      <marker id="arr-red" markerWidth="9" markerHeight="7" refX="9" refY="3.5" orient="auto">
+        <polygon points="0 0, 9 3.5, 0 7" fill="#b03a2e"/>
+      </marker>
+      <marker id="arr-blue" markerWidth="9" markerHeight="7" refX="9" refY="3.5" orient="auto">
+        <polygon points="0 0, 9 3.5, 0 7" fill="#1e5c8a"/>
+      </marker>
+      <marker id="arr-amber" markerWidth="9" markerHeight="7" refX="9" refY="3.5" orient="auto">
+        <polygon points="0 0, 9 3.5, 0 7" fill="#c47c1a"/>
+      </marker>
+      <marker id="arr-purple" markerWidth="9" markerHeight="7" refX="9" refY="3.5" orient="auto">
+        <polygon points="0 0, 9 3.5, 0 7" fill="#6b3fa0"/>
+      </marker>
+    </defs>
+
+    <!-- Background sky -->
+    <rect x="0" y="0" width="700" height="160" rx="8" fill="#e3eff8" opacity="0.6"/>
+    <!-- Background soil -->
+    <rect x="0" y="300" width="700" height="200" rx="8" fill="#e8f0e0" opacity="0.6"/>
+    <!-- Labels -->
+    <text x="14" y="20" font-family="JetBrains Mono" font-size="10" fill="#1e5c8a" opacity="0.7" letter-spacing="1">ATMOSPHERE</text>
+    <text x="14" y="315" font-family="JetBrains Mono" font-size="10" fill="#2d7a4f" opacity="0.7" letter-spacing="1">SOIL</text>
+
+    <!-- NODES -->
+    <!-- N2 in atmosphere -->
+    <rect x="260" y="20" width="170" height="52" rx="10" fill="#1e5c8a" opacity="0.9"/>
+    <text x="345" y="42" text-anchor="middle" font-family="Source Sans 3" font-weight="700" font-size="14" fill="white">N₂ in Atmosphere</text>
+    <text x="345" y="60" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#a8caee">(~78%)</text>
+
+    <!-- Nitrogen-fixing bacteria -->
+    <rect x="40" y="155" width="165" height="52" rx="10" fill="#2d7a4f"/>
+    <text x="122" y="177" text-anchor="middle" font-family="Source Sans 3" font-weight="700" font-size="12" fill="white">Nitrogen-fixing</text>
+    <text x="122" y="195" text-anchor="middle" font-family="Source Sans 3" font-size="11" fill="#b8dfc8">Bacteria &amp; Legumes</text>
+
+    <!-- Plant protein -->
+    <rect x="265" y="155" width="160" height="52" rx="10" fill="#1a7a72"/>
+    <text x="345" y="177" text-anchor="middle" font-family="Source Sans 3" font-weight="700" font-size="12" fill="white">Plant Protein</text>
+    <text x="345" y="195" text-anchor="middle" font-family="Source Sans 3" font-size="11" fill="#a8d5d2">(absorbs NO₃⁻)</text>
+
+    <!-- Animal protein -->
+    <rect x="490" y="155" width="160" height="52" rx="10" fill="#c47c1a"/>
+    <text x="570" y="177" text-anchor="middle" font-family="Source Sans 3" font-weight="700" font-size="12" fill="white">Animal Protein</text>
+    <text x="570" y="195" text-anchor="middle" font-family="Source Sans 3" font-size="11" fill="#fde9c3">(eats plants/animals)</text>
+
+    <!-- Decomposers -->
+    <rect x="490" y="315" width="160" height="52" rx="10" fill="#6b3fa0"/>
+    <text x="570" y="337" text-anchor="middle" font-family="Source Sans 3" font-weight="700" font-size="12" fill="white">Decomposers</text>
+    <text x="570" y="355" text-anchor="middle" font-family="Source Sans 3" font-size="11" fill="#d4b8f0">(bacteria, fungi)</text>
+
+    <!-- Ammonium in soil -->
+    <rect x="265" y="315" width="160" height="52" rx="10" fill="#c47c1a" opacity="0.85"/>
+    <text x="345" y="337" text-anchor="middle" font-family="Source Sans 3" font-weight="700" font-size="12" fill="white">Ammonium</text>
+    <text x="345" y="355" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#fde9c3">NH₄⁺ in soil</text>
+
+    <!-- Nitrates -->
+    <rect x="40" y="315" width="165" height="52" rx="10" fill="#2d7a4f" opacity="0.85"/>
+    <text x="122" y="337" text-anchor="middle" font-family="Source Sans 3" font-weight="700" font-size="12" fill="white">Nitrates in Soil</text>
+    <text x="122" y="355" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#b8dfc8">NO₃⁻</text>
+
+    <!-- Lightning -->
+    <rect x="530" y="20" width="140" height="52" rx="10" fill="#c47c1a" opacity="0.85"/>
+    <text x="600" y="42" text-anchor="middle" font-family="Source Sans 3" font-weight="700" font-size="12" fill="white">⚡ Lightning</text>
+    <text x="600" y="60" text-anchor="middle" font-family="Source Sans 3" font-size="11" fill="#fde9c3">N₂ → NO₂ → NO₃⁻</text>
+
+    <!-- DENITRIFICATION label box -->
+    <rect x="60" y="420" width="165" height="40" rx="8" fill="#b03a2e" opacity="0.85"/>
+    <text x="142" y="436" text-anchor="middle" font-family="Source Sans 3" font-weight="700" font-size="11" fill="white">Denitrifying Bacteria</text>
+    <text x="142" y="453" text-anchor="middle" font-family="Source Sans 3" font-size="10" fill="#f8c8c4">NO₃⁻ → N₂ (anaerobic)</text>
+
+    <!-- ARROWS -->
+    <!-- N-fixing bacteria → Plant protein (N₂→fixed N) -->
+    <line x1="205" y1="181" x2="263" y2="181" stroke="#2d7a4f" stroke-width="2" marker-end="url(#arr)"/>
+    <text x="234" y="175" text-anchor="middle" font-size="9" fill="#2d7a4f" font-family="Source Sans 3">fixation</text>
+
+    <!-- N2 atmosphere → N-fixing bacteria -->
+    <line x1="300" y1="72" x2="180" y2="155" stroke="#2d7a4f" stroke-width="2" marker-end="url(#arr)"/>
+
+    <!-- N2 atmosphere → lightning -->
+    <line x1="430" y1="46" x2="528" y2="46" stroke="#c47c1a" stroke-width="2" marker-end="url(#arr-amber)"/>
+
+    <!-- Lightning → Nitrates in soil -->
+    <line x1="590" y1="72" x2="560" y2="315" stroke="#c47c1a" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arr-amber)"/>
+    <text x="610" y="200" font-size="8" fill="#c47c1a" font-family="Source Sans 3">via rain</text>
+
+    <!-- Plant protein → Animal protein -->
+    <line x1="425" y1="181" x2="488" y2="181" stroke="#1a7a72" stroke-width="2" marker-end="url(#arr)"/>
+    <text x="456" y="175" text-anchor="middle" font-size="9" fill="#1a7a72" font-family="Source Sans 3">feeding</text>
+
+    <!-- Animal protein → Decomposers -->
+    <line x1="570" y1="207" x2="570" y2="313" stroke="#6b3fa0" stroke-width="2" marker-end="url(#arr-purple)"/>
+    <text x="590" y="265" font-size="9" fill="#6b3fa0" font-family="Source Sans 3">death/</text>
+    <text x="590" y="276" font-size="9" fill="#6b3fa0" font-family="Source Sans 3">excretion</text>
+
+    <!-- Decomposers → Ammonium -->
+    <line x1="488" y1="341" x2="427" y2="341" stroke="#6b3fa0" stroke-width="2" marker-end="url(#arr-purple)"/>
+    <text x="458" y="335" text-anchor="middle" font-size="9" fill="#6b3fa0" font-family="Source Sans 3">putrefaction</text>
+
+    <!-- Ammonium → Nitrates (nitrification) -->
+    <line x1="263" y1="341" x2="207" y2="341" stroke="#c47c1a" stroke-width="2" marker-end="url(#arr-amber)"/>
+    <text x="235" y="332" text-anchor="middle" font-size="9" fill="#c47c1a" font-family="Source Sans 3">nitrification</text>
+
+    <!-- Nitrates → Plant protein (uptake) -->
+    <line x1="122" y1="313" x2="310" y2="209" stroke="#2d7a4f" stroke-width="2" marker-end="url(#arr)"/>
+    <text x="180" y="255" text-anchor="middle" font-size="9" fill="#2d7a4f" font-family="Source Sans 3">plant uptake</text>
+
+    <!-- Denitrification box → N2 atmosphere -->
+    <line x1="142" y1="420" x2="305" y2="74" stroke="#b03a2e" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arr-red)"/>
+
+    <!-- Nitrates → denitrification -->
+    <line x1="122" y1="367" x2="122" y2="418" stroke="#b03a2e" stroke-width="2" marker-end="url(#arr-red)"/>
+  </svg>
+</div>
+
+<!-- SECTION 12 -->
+<div class="section-head" id="summary">
+  <div class="section-num" style="background:var(--ink)">12</div>
+  <h2>Summary Table — All Key Processes</h2>
+</div>
+
+<table class="process-table">
+  <thead>
+    <tr>
+      <th>Process</th>
+      <th>Organism / Agent</th>
+      <th>Conversion</th>
+      <th>Conditions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Nitrogen fixation</strong></td>
+      <td>Root nodule bacteria &amp; free-living soil bacteria</td>
+      <td><span class="chem">N₂</span> → <span class="chem">NH₃</span> → <span class="chem">NO₃⁻</span></td>
+      <td><span class="badge" style="background:var(--green-light);color:var(--green)">Aerobic / soil</span></td>
+    </tr>
+    <tr>
+      <td><strong>Lightning fixation</strong></td>
+      <td>Electrical energy (abiotic)</td>
+      <td><span class="chem">N₂ + O₂</span> → <span class="chem">NO₂</span> → <span class="chem">NO₃⁻</span></td>
+      <td><span class="badge" style="background:var(--amber-light);color:var(--amber)">Atmosphere</span></td>
+    </tr>
+    <tr>
+      <td><strong>Feeding / food chain</strong></td>
+      <td>Animals</td>
+      <td>Plant protein → Animal protein (digested → amino acids → rebuilt)</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td><strong>Excretion</strong></td>
+      <td>Animals</td>
+      <td>Excess protein → urea / uric acid → soil</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td><strong>Decomposition / putrefaction</strong></td>
+      <td>Bacteria &amp; fungi (decomposers)</td>
+      <td>Proteins → amino acids → <span class="chem">NH₄⁺</span></td>
+      <td><span class="badge" style="background:var(--purple-light);color:var(--purple)">Soil</span></td>
+    </tr>
+    <tr>
+      <td><strong>Nitrification</strong></td>
+      <td>Nitrifying bacteria</td>
+      <td><span class="chem">NH₄⁺</span> → <span class="chem">NO₂⁻</span> → <span class="chem">NO₃⁻</span></td>
+      <td><span class="badge" style="background:var(--teal-light);color:var(--teal)">Aerobic / soil</span></td>
+    </tr>
+    <tr>
+      <td><strong>Plant uptake</strong></td>
+      <td>Non-legume plant roots</td>
+      <td><span class="chem">NO₃⁻</span> (soil) → amino acids → plant protein</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td><strong>Denitrification</strong></td>
+      <td>Denitrifying bacteria</td>
+      <td><span class="chem">NO₃⁻</span> → <span class="chem">N₂(g)</span></td>
+      <td><span class="badge" style="background:var(--red-light);color:var(--red)">Anaerobic / waterlogged</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="summary-grid" style="margin-top:28px">
+  <div class="summary-card" style="background:var(--green-light);border-color:var(--green-mid)">
+    <h4 style="color:var(--green)">🔑 Key terms</h4>
+    <ul>
+      <li>Nitrogen fixation</li>
+      <li>Nitrification</li>
+      <li>Denitrification</li>
+      <li>Ammonification</li>
+      <li>Root nodules</li>
+      <li>Leguminous plants</li>
+      <li>Eutrophication</li>
+    </ul>
+  </div>
+  <div class="summary-card" style="background:var(--blue-light);border-color:#bad6ed">
+    <h4 style="color:var(--blue)">🧪 Key equations</h4>
+    <ul>
+      <li>N₂ + O₂ → 2NO</li>
+      <li>2NO + O₂ → 2NO₂</li>
+      <li>NO₂ + H₂O → HNO₃</li>
+      <li>N₂ + 3H₂ ⇌ 2NH₃ (Haber)</li>
+      <li>NH₄⁺ → NO₃⁻ (nitrification)</li>
+    </ul>
+  </div>
+  <div class="summary-card" style="background:var(--amber-light);border-color:#f0d5a0">
+    <h4 style="color:var(--amber)">📝 Likely exam questions</h4>
+    <ul>
+      <li>Explain the role of bacteria in the nitrogen cycle</li>
+      <li>Why is nitrogen essential for living things?</li>
+      <li>How does nitrogen get from air into plants?</li>
+      <li>What is denitrification and where does it occur?</li>
+      <li>Describe one environmental problem caused by fertilisers</li>
+    </ul>
+  </div>
+</div>
+
+<a href="#top" class="backtop">↑ Back to top</a>
+
+<footer>
+  <p>GCSE Chemistry Revision Notes — The Nitrogen Cycle</p>
+  <p>Covers AQA, Edexcel, OCR Gateway &amp; OCR 21st Century (9–1) specifications</p>
+</footer>
+
+</div><!-- end page-wrap -->
+</body>
+</html>
